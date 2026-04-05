@@ -1,0 +1,1 @@
+"""KEDA scaler integration module."""

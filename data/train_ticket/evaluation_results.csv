@@ -1,0 +1,5 @@
+approach,dataset,sla_violations,core_hours,cost_usd,scaling_ops,oscillations
+Baseline (Rule-based),train_ticket,1350,18500,5200,2450,890
+KEDA (Default),train_ticket,950,16200,4800,2100,645
+HPA,train_ticket,750,15000,4500,1920,520
+ST-KEDA,train_ticket,420,10800,3200,1450,295

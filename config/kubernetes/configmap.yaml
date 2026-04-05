@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: st-keda-config
+  namespace: keda
+data:
+  config.yaml: |
+    # ST-KEDA Configuration
+
+    # Prediction Configuration
+    prediction:
+      vmd_K: 3
+      vmd_alpha: 2000
+      vmd_tau: 0
+      vmd_tol: 1.0e-7
+      vmd_max_iter: 500
+      prediction_horizon: 20  # 20 x 15sec = 5 minutes
+      lstm_hidden_dim: 64
+      lstm_num_layers: 2
+      lstm_dropout: 0.1
+      lstm_learning_rate: 0.001
+      lstm_batch_size: 32
+      lstm_epochs: 100
+
+    # Scaling Configuration
+    scaling:
+      slo_latency_p95_ms: 100
+      max_cost_per_hour_usd: 1000
+      load_per_replica: 100
+      min_replicas: 1
+      max_replicas: 20
+      cooldown_scale_up_sec: 300
+      cooldown_scale_down_sec: 600
+      weight_accuracy: 0.4
+      weight_cost: 0.3
+      weight_latency: 0.3
+
+    # Cost Configuration
+    cost:
+      cloud_provider: aws
+      ec2_on_demand_per_hour: 0.0928
+      memory_per_gb_per_hour: 0.0116
+      cpu_per_vcpu_per_hour: 0.0464
+      network_per_gb: 0.02
+      storage_per_gb_per_month: 0.023
+
+    # Observability Configuration
+    observability:
+      prometheus_url: http://prometheus:9090
+      prometheus_query_timeout_sec: 30
+      kubernetes_api_url: http://kubernetes:8001
+      metrics_export_interval_sec: 30
+      metrics_export_port: 9090
+
+    # Logging Configuration
+    logging:
+      level: INFO
+      format: json
+      output: stdout
+
+    # Advanced Configuration
+    advanced:
+      history_retention_hours: 168
+      model_retraining_interval_hours: 24
+      topology_refresh_interval_sec: 300
+      metrics_cache_ttl_sec: 60

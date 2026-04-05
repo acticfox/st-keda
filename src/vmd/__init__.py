@@ -1,0 +1,1 @@
+"""Variational Mode Decomposition module."""

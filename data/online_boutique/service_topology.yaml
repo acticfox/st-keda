@@ -1,0 +1,53 @@
+services:
+  - name: frontend
+  - name: backend
+  - name: recommendation
+  - name: product
+  - name: checkout
+  - name: cart
+  - name: user
+  - name: payment
+  - name: shipping
+  - name: inventory
+  - name: search
+
+dependencies:
+  - source: frontend
+    target: backend
+    weight: 1.0
+  - source: frontend
+    target: cart
+    weight: 0.8
+  - source: frontend
+    target: search
+    weight: 0.6
+  - source: cart
+    target: product
+    weight: 1.0
+  - source: cart
+    target: inventory
+    weight: 0.9
+  - source: checkout
+    target: payment
+    weight: 1.0
+  - source: checkout
+    target: shipping
+    weight: 1.0
+  - source: checkout
+    target: inventory
+    weight: 0.7
+  - source: backend
+    target: user
+    weight: 0.8
+  - source: backend
+    target: recommendation
+    weight: 0.5
+  - source: recommendation
+    target: product
+    weight: 0.9
+  - source: product
+    target: inventory
+    weight: 1.0
+  - source: payment
+    target: user
+    weight: 0.6

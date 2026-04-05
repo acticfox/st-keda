@@ -1,0 +1,62 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: st-keda-frontend
+  namespace: default
+spec:
+  scaleTargetRef:
+    name: frontend
+    kind: Deployment
+  minReplicaCount: 2
+  maxReplicaCount: 20
+  cooldownPeriod: 300
+  pollingInterval: 30
+  fallback:
+    failureThreshold: 3
+    replicas: 3
+  triggers:
+  - type: external
+    metadata:
+      scalerAddress: "st-keda:8080"
+      metricName: "predicted_rps"
+      service: "frontend"
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: st-keda-backend
+  namespace: default
+spec:
+  scaleTargetRef:
+    name: backend
+    kind: Deployment
+  minReplicaCount: 1
+  maxReplicaCount: 15
+  cooldownPeriod: 300
+  pollingInterval: 30
+  triggers:
+  - type: external
+    metadata:
+      scalerAddress: "st-keda:8080"
+      metricName: "predicted_rps"
+      service: "backend"
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: st-keda-database
+  namespace: default
+spec:
+  scaleTargetRef:
+    name: database-replica
+    kind: StatefulSet
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  cooldownPeriod: 600
+  pollingInterval: 60
+  triggers:
+  - type: external
+    metadata:
+      scalerAddress: "st-keda:8080"
+      metricName: "predicted_rps"
+      service: "database"

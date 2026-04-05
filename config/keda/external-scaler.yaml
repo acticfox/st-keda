@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: st-keda-external-scaler-config
+  namespace: keda
+data:
+  scaler_config.json: |
+    {
+      "scalers": [
+        {
+          "id": "st-keda-default",
+          "address": "st-keda:8080",
+          "timeout": 30,
+          "retry": {
+            "max_attempts": 3,
+            "backoff_ms": 1000
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "name": "predicted_rps",
+          "description": "Predicted request rate from ST-KEDA",
+          "type": "gauge",
+          "unit": "rps"
+        },
+        {
+          "name": "predicted_latency_p95",
+          "description": "Predicted P95 latency from ST-KEDA",
+          "type": "gauge",
+          "unit": "ms"
+        },
+        {
+          "name": "cost_impact",
+          "description": "Cost impact of scaling decision",
+          "type": "gauge",
+          "unit": "usd_per_hour"
+        }
+      ]
+    }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: st-keda
+  namespace: keda
+spec:
+  selector:
+    app: st-keda
+  ports:
+  - name: scaler
+    port: 8080
+    targetPort: 8080
+  type: ClusterIP

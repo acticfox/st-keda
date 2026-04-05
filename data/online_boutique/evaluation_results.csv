@@ -1,0 +1,5 @@
+approach,dataset,sla_violations,core_hours,cost_usd,scaling_ops,oscillations
+Baseline (Rule-based),online_boutique,520,7200,2100,1045,380
+KEDA (Default),online_boutique,380,6400,1950,920,285
+HPA,online_boutique,320,5950,1850,850,215
+ST-KEDA,online_boutique,180,4200,1400,680,125

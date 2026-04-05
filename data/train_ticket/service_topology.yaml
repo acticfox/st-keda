@@ -1,0 +1,134 @@
+services:
+  - name: service_1
+  - name: service_2
+  - name: service_3
+  - name: service_4
+  - name: service_5
+  - name: service_6
+  - name: service_7
+  - name: service_8
+  - name: service_9
+  - name: service_10
+  - name: service_11
+  - name: service_12
+  - name: service_13
+  - name: service_14
+  - name: service_15
+  - name: service_16
+  - name: service_17
+  - name: service_18
+  - name: service_19
+  - name: service_20
+  - name: service_21
+  - name: service_22
+  - name: service_23
+  - name: service_24
+  - name: service_25
+  - name: service_26
+  - name: service_27
+  - name: service_28
+  - name: service_29
+  - name: service_30
+  - name: service_31
+  - name: service_32
+  - name: service_33
+  - name: service_34
+  - name: service_35
+  - name: service_36
+  - name: service_37
+  - name: service_38
+  - name: service_39
+  - name: service_40
+  - name: service_41
+
+dependencies:
+  - source: service_1
+    target: service_2
+    weight: 1.0
+  - source: service_1
+    target: service_3
+    weight: 0.8
+  - source: service_2
+    target: service_4
+    weight: 0.9
+  - source: service_2
+    target: service_5
+    weight: 0.7
+  - source: service_3
+    target: service_6
+    weight: 0.8
+  - source: service_4
+    target: service_7
+    weight: 1.0
+  - source: service_5
+    target: service_8
+    weight: 0.9
+  - source: service_6
+    target: service_9
+    weight: 0.8
+  - source: service_7
+    target: service_10
+    weight: 0.7
+  - source: service_8
+    target: service_11
+    weight: 0.9
+  - source: service_9
+    target: service_12
+    weight: 0.8
+  - source: service_10
+    target: service_13
+    weight: 0.7
+  - source: service_11
+    target: service_14
+    weight: 0.8
+  - source: service_12
+    target: service_15
+    weight: 0.9
+  - source: service_13
+    target: service_16
+    weight: 0.8
+  - source: service_14
+    target: service_17
+    weight: 0.7
+  - source: service_15
+    target: service_18
+    weight: 0.8
+  - source: service_16
+    target: service_19
+    weight: 0.9
+  - source: service_17
+    target: service_20
+    weight: 0.8
+  - source: service_18
+    target: service_21
+    weight: 0.7
+  - source: service_19
+    target: service_22
+    weight: 0.8
+  - source: service_20
+    target: service_23
+    weight: 0.9
+  - source: service_21
+    target: service_24
+    weight: 0.8
+  - source: service_22
+    target: service_25
+    weight: 0.7
+  - source: service_23
+    target: service_26
+    weight: 0.8
+  - source: service_24
+    target: service_27
+    weight: 0.9
+  - source: service_25
+    target: service_28
+    weight: 0.8
+  - source: service_26
+    target: service_29
+    weight: 0.7
+  - source: service_27
+    target: service_30
+    weight: 0.8
+  - source: service_28
+    target: service_31
+    weight: 0.9
